@@ -6,13 +6,16 @@
    - Sticky buy bar visibility */
 
 (() => {
-  const root = document.querySelector('.coze');
-  if (!root) return;
+  if (!document.querySelector('.coze')) return;
+
+  // Mark html as JS-enabled so CSS can safely hide .coze-reveal elements
+  // (without this guard, broken JS would leave content invisible).
+  document.documentElement.classList.add('js');
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── 1. Button cursor glow ──────────────────────────────────────── */
-  root.querySelectorAll('.coze-btn').forEach((btn) => {
+  document.querySelectorAll('.coze-btn').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
       const r = btn.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 100;
@@ -23,7 +26,7 @@
   });
 
   /* ── 2. Card cursor-proximity sheen + lift ──────────────────────── */
-  const cards = root.querySelectorAll('.coze-card');
+  const cards = document.querySelectorAll('.coze-card');
   if (cards.length && !prefersReduced) {
     let raf = 0;
     let mx = -9999, my = -9999;
@@ -64,7 +67,7 @@
   }
 
   /* ── 3. Scroll reveal ───────────────────────────────────────────── */
-  const reveals = root.querySelectorAll('.coze-reveal');
+  const reveals = document.querySelectorAll('.coze-reveal');
   if ('IntersectionObserver' in window && reveals.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -80,7 +83,7 @@
   }
 
   /* ── 4. Countdown ───────────────────────────────────────────────── */
-  const countdownEls = root.querySelectorAll('[data-coze-countdown]');
+  const countdownEls = document.querySelectorAll('[data-coze-countdown]');
   if (countdownEls.length) {
     // Reset at local midnight each day → "ends today" urgency
     const tick = () => {
@@ -101,9 +104,36 @@
     setInterval(tick, 1000);
   }
 
+  /* ── 4b. Size-pill selection (highlight + propagate variant id) ─── */
+  document.querySelectorAll('[data-coze-pills]').forEach((group) => {
+    const pills = group.querySelectorAll('.coze-size-pill');
+    const target = document.querySelector(group.dataset.cozePills);
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('is-selected'));
+        pill.classList.add('is-selected');
+        const id = pill.dataset.variantId;
+        if (target) target.value = id;
+        document.querySelectorAll('[data-coze-variant-id]').forEach((el) => { el.value = id; });
+      });
+    });
+  });
+
+  /* ── 4c. FAQ accordion ──────────────────────────────────────────── */
+  document.querySelectorAll('.coze-faq-item').forEach((item) => {
+    const trigger = item.querySelector('.coze-faq-q');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const open = item.classList.contains('is-open');
+      // optional: close others for accordion behavior
+      document.querySelectorAll('.coze-faq-item.is-open').forEach((o) => o.classList.remove('is-open'));
+      if (!open) item.classList.add('is-open');
+    });
+  });
+
   /* ── 5. Sticky buy bar ──────────────────────────────────────────── */
-  const sticky = root.querySelector('[data-coze-sticky]');
-  const heroCta = root.querySelector('[data-coze-hero-cta]');
+  const sticky = document.querySelector('[data-coze-sticky]');
+  const heroCta = document.querySelector('[data-coze-hero-cta]');
   if (sticky && heroCta && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

@@ -1,19 +1,23 @@
 {%- comment -%}
   COZE — Section 4: FINAL CTA
-  Bordered card with spinning glow, price anchor, bullet trust, low-stock urgency.
+  Auto-picks first product, inline size pills, one-click checkout.
 {%- endcomment -%}
 
-{%- assign p = section.settings.product.value | default: all_products[section.settings.product] -%}
-{%- assign price_now = section.settings.price_now | default: '$59' -%}
-{%- assign price_was = section.settings.price_was | default: '$118' -%}
-{%- if p -%}
-  {%- assign price_now = p.price            | money -%}
-  {%- assign price_was = p.compare_at_price | default: p.price | money -%}
-{%- endif -%}
-{%- assign buy_url = section.settings.buy_url | default: '#buy' -%}
-{%- if p -%}
-  {%- assign buy_url = p.url -%}
-{%- endif -%}
+{%- liquid
+  assign p = section.settings.product
+  if p == blank
+    assign p = all_products.first
+  endif
+
+  assign price_now = section.settings.price_now | default: '$59'
+  assign price_was = section.settings.price_was | default: '$118'
+  if p
+    assign price_now = p.price | money
+    if p.compare_at_price > p.price
+      assign price_was = p.compare_at_price | money
+    endif
+  endif
+-%}
 
 <section class="coze coze-section coze-cta" id="buy">
   <div class="coze-container">
@@ -29,10 +33,46 @@
           <span class="save">Save 50%</span>
         </div>
 
-        <a href="{{ buy_url }}" class="coze-btn coze-btn--lg coze-btn--beam">
-          {{ section.settings.cta_label }}
-          {% render 'coze-icon', name: 'arrow-right' %}
-        </a>
+        {%- if p and p.available -%}
+          <form action="/cart/add" method="post" class="coze-buy-form" id="coze-cta-form">
+            {%- if section.settings.direct_checkout -%}
+              <input type="hidden" name="return_to" value="/checkout">
+            {%- endif -%}
+            <input type="hidden" name="quantity" value="1">
+
+            {%- if p.variants.size > 1 -%}
+              <div class="coze-size-row coze-size-row--center">
+                <span class="coze-size-label">{{ p.options.first | default: 'Size' }}</span>
+                <div class="coze-size-pills" data-coze-pills="#coze-cta-variant">
+                  {%- for v in p.variants -%}
+                    <button type="button"
+                            class="coze-size-pill {% if forloop.first %}is-selected{% endif %} {% unless v.available %}is-unavailable{% endunless %}"
+                            data-variant-id="{{ v.id }}"
+                            {% unless v.available %}disabled aria-disabled="true"{% endunless %}>
+                      {{ v.title }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+              <input type="hidden" name="id" id="coze-cta-variant"
+                     data-coze-variant-id
+                     value="{{ p.selected_or_first_available_variant.id }}">
+            {%- else -%}
+              <input type="hidden" name="id"
+                     value="{{ p.selected_or_first_available_variant.id }}">
+            {%- endif -%}
+
+            <button type="submit" class="coze-btn coze-btn--lg coze-btn--beam">
+              {{ section.settings.cta_label }}
+              {% render 'coze-icon', name: 'arrow-right' %}
+            </button>
+          </form>
+        {%- else -%}
+          <a href="/collections/all" class="coze-btn coze-btn--lg coze-btn--beam">
+            {{ section.settings.cta_label }}
+            {% render 'coze-icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
 
         <ul class="coze-cta-bullets">
           <li>{% render 'coze-icon', name: 'truck' %}  Free shipping over $50</li>
@@ -68,10 +108,10 @@
 <div class="coze">
   <div class="coze-sticky-buy" data-coze-sticky role="region" aria-label="Buy bar">
     <div class="coze-sticky-buy-info">
-      <strong>COZE Blanket Hoodie · {{ price_now }}</strong>
+      <strong>{% if p %}{{ p.title }}{% else %}COZE Blanket Hoodie{% endif %} · {{ price_now }}</strong>
       <small><s>{{ price_was }}</s> · 50% off ends today</small>
     </div>
-    <a href="{{ buy_url }}" class="coze-btn">
+    <a href="#buy" class="coze-btn">
       Buy now
       {% render 'coze-icon', name: 'arrow-right' %}
     </a>
@@ -90,8 +130,8 @@
     { "type": "textarea", "id": "subheading","label": "Subheading",
       "default": "50% off today only. Free shipping over $50. 30-day cozy guarantee — if you don't fall asleep in it, send it back." },
     { "type": "text",     "id": "cta_label", "label": "CTA label", "default": "Claim my COZE — 50% off" },
-    { "type": "url",      "id": "buy_url",   "label": "Buy URL" },
-    { "type": "product",  "id": "product",   "label": "Featured product (auto price)" },
+    { "type": "product",  "id": "product",   "label": "Linked product (auto-falls-back to first product in store)" },
+    { "type": "checkbox", "id": "direct_checkout", "label": "One-click buy (skip cart, go straight to checkout)", "default": true },
     { "type": "text",     "id": "price_now", "label": "Price now", "default": "$59" },
     { "type": "text",     "id": "price_was", "label": "Price was", "default": "$118" },
     { "type": "text",     "id": "stock_left","label": "Stock-left number", "default": "37" }

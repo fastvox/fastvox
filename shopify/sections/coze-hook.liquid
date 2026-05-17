@@ -1,7 +1,7 @@
 {%- comment -%}
   COZE — Section 1: HOOK + VALUE PROPOSITION (hero)
-  The first 2 seconds for TikTok traffic. Punchy hook on top,
-  value proposition immediately below, primary CTA, trust meta.
+  Auto-picks the first product in your store if you don't link one.
+  Inline size pills + direct-to-checkout buy button.
 {%- endcomment -%}
 
 {{ 'coze.css' | asset_url | stylesheet_tag }}
@@ -9,17 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-{%- assign p = section.settings.product.value | default: all_products[section.settings.product] -%}
-{%- assign price_now  = section.settings.price_now  | default: '$59' -%}
-{%- assign price_was  = section.settings.price_was  | default: '$118' -%}
-{%- if p -%}
-  {%- assign price_now = p.price       | money -%}
-  {%- assign price_was = p.compare_at_price | default: p.price | money -%}
-{%- endif -%}
-{%- assign buy_url = section.settings.buy_url | default: '#buy' -%}
-{%- if p -%}
-  {%- assign buy_url = p.url -%}
-{%- endif -%}
+{%- liquid
+  assign p = section.settings.product
+  if p == blank
+    assign p = all_products.first
+  endif
+
+  assign price_now = section.settings.price_now | default: '$59'
+  assign price_was = section.settings.price_was | default: '$118'
+  if p
+    assign price_now = p.price | money
+    if p.compare_at_price > p.price
+      assign price_was = p.compare_at_price | money
+    endif
+  endif
+-%}
 
 <section class="coze coze-hero" id="coze-hook">
   <div class="coze-container">
@@ -31,7 +35,7 @@
           <li><a href="#proof">Reviews</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
-        <a href="{{ buy_url }}" class="coze-btn coze-nav-cta" data-coze-hero-cta>
+        <a href="#buy" class="coze-btn coze-nav-cta" data-coze-hero-cta>
           Buy — {{ price_now }}
           {% render 'coze-icon', name: 'arrow-right' %}
         </a>
@@ -50,15 +54,61 @@
           {{ section.settings.promise }}
         </p>
 
-        <div class="coze-hero-ctas">
-          <a href="{{ buy_url }}" class="coze-btn coze-btn--lg coze-btn--beam" data-coze-hero-cta>
-            {{ section.settings.cta_label }}
-            {% render 'coze-icon', name: 'arrow-right' %}
-          </a>
-          <a href="#proof" class="coze-btn coze-btn--ghost coze-btn--lg">
-            {{ section.settings.cta_secondary }}
-          </a>
-        </div>
+        {%- if p and p.available -%}
+          <form action="/cart/add" method="post" class="coze-buy-form" id="coze-hero-form">
+            {%- if section.settings.direct_checkout -%}
+              <input type="hidden" name="return_to" value="/checkout">
+            {%- endif -%}
+            <input type="hidden" name="quantity" value="1">
+
+            {%- if p.variants.size > 1 -%}
+              <div class="coze-size-row">
+                <span class="coze-size-label">{{ p.options.first | default: 'Size' }}</span>
+                <div class="coze-size-pills" data-coze-pills="#coze-hero-variant">
+                  {%- for v in p.variants -%}
+                    <button type="button"
+                            class="coze-size-pill {% if forloop.first %}is-selected{% endif %} {% unless v.available %}is-unavailable{% endunless %}"
+                            data-variant-id="{{ v.id }}"
+                            {% unless v.available %}disabled aria-disabled="true"{% endunless %}>
+                      {{ v.title }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+              <input type="hidden" name="id" id="coze-hero-variant"
+                     data-coze-variant-id
+                     value="{{ p.selected_or_first_available_variant.id }}">
+            {%- else -%}
+              <input type="hidden" name="id"
+                     value="{{ p.selected_or_first_available_variant.id }}">
+            {%- endif -%}
+
+            <div class="coze-hero-ctas">
+              <button type="submit" class="coze-btn coze-btn--lg coze-btn--beam">
+                {{ section.settings.cta_label }}
+                {% render 'coze-icon', name: 'arrow-right' %}
+              </button>
+              <a href="#proof" class="coze-btn coze-btn--ghost coze-btn--lg">
+                {{ section.settings.cta_secondary }}
+              </a>
+            </div>
+          </form>
+        {%- else -%}
+          <div class="coze-hero-ctas">
+            <a href="#buy" class="coze-btn coze-btn--lg coze-btn--beam">
+              {{ section.settings.cta_label }}
+              {% render 'coze-icon', name: 'arrow-right' %}
+            </a>
+            <a href="#proof" class="coze-btn coze-btn--ghost coze-btn--lg">
+              {{ section.settings.cta_secondary }}
+            </a>
+          </div>
+          {%- unless p -%}
+            <p style="font-size:13px;color:var(--coze-text-mute);margin-top:4px;">
+              Add a product in Shopify admin and this will become a one-click Buy button.
+            </p>
+          {%- endunless -%}
+        {%- endif -%}
 
         <div class="coze-hero-meta">
           <span class="coze-rating">
@@ -92,9 +142,20 @@
             loading="eager"
             fetchpriority="high">
         {%- elsif p.featured_image != blank -%}
-          <img src="{{ p.featured_image | image_url: width: 1200 }}" alt="{{ p.title | escape }}" loading="eager">
+          <img src="{{ p.featured_image | image_url: width: 1200 }}"
+               alt="{{ p.title | escape }}"
+               loading="eager" fetchpriority="high">
         {%- else -%}
-          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a251e,#1b1814);display:flex;align-items:center;justify-content:center;color:var(--coze-text-mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase;">Upload hero image →</div>
+          <div class="coze-hero-empty">
+            <div>
+              <div style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--coze-text-dim);margin-bottom:8px;">
+                Hero image
+              </div>
+              <div style="font-size:14px;color:var(--coze-text-mute);max-width:24ch;">
+                Add one in the COZE Hook section settings, or link a product and we'll use its featured image.
+              </div>
+            </div>
+          </div>
         {%- endif -%}
 
         <div class="coze-hero-media-badge">
@@ -112,17 +173,19 @@
       </div>
     </div>
 
-    <div class="coze-press coze-reveal">
-      <div class="coze-press-label">{{ section.settings.press_label }}</div>
-      <div class="coze-press-row">
-        <span>VOGUE</span>
-        <span>HYPEBEAST</span>
-        <span>GQ</span>
-        <span>REFINERY29</span>
-        <span>HIGHSNOBIETY</span>
-        <span>BUZZFEED</span>
+    {%- if section.settings.show_press -%}
+      <div class="coze-press coze-reveal">
+        <div class="coze-press-label">{{ section.settings.press_label }}</div>
+        <div class="coze-press-row">
+          <span>VOGUE</span>
+          <span>HYPEBEAST</span>
+          <span>GQ</span>
+          <span>REFINERY29</span>
+          <span>HIGHSNOBIETY</span>
+          <span>BUZZFEED</span>
+        </div>
       </div>
-    </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -140,24 +203,25 @@
     { "type": "textarea", "id": "hook",    "label": "Hook headline",
       "default": "Wear your <em>couch.</em>" },
     { "type": "textarea", "id": "promise", "label": "Promise / value proposition",
-      "default": "COZE is the <b>oversized blanket hoodie</b> that 50,000 strangers swear has ruined them for normal clothes. 550gsm cloud-soft fleece. Fits everyone. Built for the couch, dragged to the airport, never washed wrong." },
+      "default": "COZE is the <b>oversized blanket hoodie</b> that 50,000 strangers swear has ruined them for normal clothes. 550gsm cloud-soft fleece. Fits everyone. Built for the couch, dragged to the airport." },
 
     { "type": "header", "content": "Calls to action" },
     { "type": "text",   "id": "cta_label",     "label": "Primary CTA", "default": "Get yours — 50% off today" },
     { "type": "text",   "id": "cta_secondary", "label": "Secondary CTA","default": "See the reviews" },
-    { "type": "url",    "id": "buy_url",       "label": "Buy URL (overridden by product)" },
-    { "type": "product","id": "product",       "label": "Featured product (auto-pulls price)" },
+    { "type": "product","id": "product",       "label": "Linked product (auto-falls-back to first product in store)" },
+    { "type": "checkbox","id": "direct_checkout", "label": "One-click buy (skip cart, go straight to checkout)", "default": true },
 
     { "type": "header", "content": "Hero media" },
-    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
-    { "type": "text", "id": "live_label", "label": "Live badge label", "default": "12 people viewing right now" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image (overrides product image)" },
+    { "type": "text", "id": "live_label", "label": "Live viewer badge", "default": "12 people viewing right now" },
 
-    { "type": "header", "content": "Price overrides (used if no product linked)" },
+    { "type": "header", "content": "Price overrides (used only if no product linked)" },
     { "type": "text", "id": "price_now", "label": "Price now", "default": "$59" },
     { "type": "text", "id": "price_was", "label": "Price was", "default": "$118" },
 
     { "type": "header", "content": "Trust" },
     { "type": "text", "id": "review_count", "label": "Review count", "default": "12,847" },
+    { "type": "checkbox", "id": "show_press", "label": "Show press / as-seen-on strip", "default": true },
     { "type": "text", "id": "press_label",  "label": "Press strip label", "default": "As seen on TikTok · 84M+ views" }
   ],
   "presets": [{ "name": "COZE Hook (Hero)" }]

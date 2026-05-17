@@ -1,0 +1,90 @@
+{%- comment -%}
+  COZE — FAQ (optional)
+  Handles the last conversion objections between proof and CTA.
+{%- endcomment -%}
+
+<section class="coze coze-section coze-faq" id="faq">
+  <div class="coze-container">
+    <div class="coze-faq-grid">
+      <div class="coze-faq-head coze-reveal">
+        <span class="coze-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="coze-h2" style="margin-top:16px;">{{ section.settings.heading }}</h2>
+        <p class="coze-lede" style="margin-top:16px;">{{ section.settings.subheading }}</p>
+        <a href="#buy" class="coze-btn coze-btn--ghost" style="margin-top:24px;">
+          Skip — just take my money
+          {% render 'coze-icon', name: 'arrow-right' %}
+        </a>
+      </div>
+
+      <ul class="coze-faq-list coze-reveal">
+        {%- for block in section.blocks -%}
+          <li class="coze-faq-item {% if forloop.first %}is-open{% endif %}" {{ block.shopify_attributes }}>
+            <button type="button" class="coze-faq-q" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span>{{ block.settings.question }}</span>
+              <span class="coze-faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </button>
+            <div class="coze-faq-a">
+              <p>{{ block.settings.answer }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "COZE FAQ",
+  "tag": "section",
+  "class": "coze-faq-section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow",   "label": "Eyebrow",   "default": "The last objections" },
+    { "type": "textarea", "id": "heading",   "label": "Heading",   "default": "Questions before you cozy up." },
+    { "type": "textarea", "id": "subheading","label": "Subheading","default": "Real answers from the people who actually wear this thing every day." }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Question",
+      "settings": [
+        { "type": "text",     "id": "question", "label": "Question", "default": "What if it doesn't fit?" },
+        { "type": "textarea", "id": "answer",   "label": "Answer",
+          "default": "One oversized size, designed to drape on anyone 5'0\" to 6'5\". If you don't fall in love in 30 days, send it back free." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{
+    "name": "COZE FAQ",
+    "blocks": [
+      { "type": "qa", "settings": {
+          "question": "What if it doesn't fit me?",
+          "answer": "One oversized size designed to drape on anyone 5'0\" to 6'5\". 97% of customers say it fits exactly how they hoped. If you don't agree, you've got 30 days to send it back, free."
+      }},
+      { "type": "qa", "settings": {
+          "question": "How fast will I get it?",
+          "answer": "Orders before 2pm ship same-day. Standard delivery is 3-5 business days in the US, 5-9 days internationally. We email a tracking number the moment it leaves our warehouse."
+      }},
+      { "type": "qa", "settings": {
+          "question": "Can I wash it without ruining it?",
+          "answer": "Yes. Cold machine wash, tumble dry low. We tested it past 200 cycles and the pile still passes the cheek test. Don't bleach it. Don't iron it. Don't put it through the dryer on high if you love it."
+      }},
+      { "type": "qa", "settings": {
+          "question": "Is the 50% off real?",
+          "answer": "It's a launch price. $59 today, $118 from next month onwards. We're not running this discount forever — once we hit our next inventory drop the price goes back up."
+      }},
+      { "type": "qa", "settings": {
+          "question": "Returns?",
+          "answer": "30-day cozy guarantee. Wear it, wash it, decide. If you want to return, email hi@coze.com and we'll send a prepaid label. Refund hits your card in 3-5 days."
+      }},
+      { "type": "qa", "settings": {
+          "question": "I saw this on TikTok — is it the same one?",
+          "answer": "Yes. If you scrolled past someone wearing a giant fleece hoodie that looked like a sleeping bag with sleeves, that's us. 84M+ views and counting."
+      }}
+    ]
+  }]
+}
+{% endschema %}

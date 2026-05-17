@@ -15,10 +15,12 @@
         "promise": "COZE is the <b>oversized blanket hoodie</b> that 50,000 strangers swear has ruined them for normal clothes. 550gsm cloud-soft fleece. Fits everyone. Built for the couch, dragged to the airport.",
         "cta_label": "Get yours — 50% off today",
         "cta_secondary": "See the reviews",
+        "direct_checkout": true,
         "live_label": "12 people viewing right now",
         "price_now": "$59",
         "price_was": "$118",
         "review_count": "12,847",
+        "show_press": true,
         "press_label": "As seen on TikTok · 84M+ views"
       }
     },
@@ -88,6 +90,37 @@
         "show_ugc": true
       }
     },
+    "faq": {
+      "type": "coze-faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": {
+          "question": "What if it doesn't fit me?",
+          "answer": "One oversized size designed to drape on anyone 5'0\" to 6'5\". 97% of customers say it fits exactly how they hoped. If you don't agree, you've got 30 days to send it back, free."
+        }},
+        "q2": { "type": "qa", "settings": {
+          "question": "How fast will I get it?",
+          "answer": "Orders before 2pm ship same-day. Standard delivery is 3-5 business days in the US, 5-9 days internationally. We email a tracking number the moment it leaves our warehouse."
+        }},
+        "q3": { "type": "qa", "settings": {
+          "question": "Can I wash it without ruining it?",
+          "answer": "Yes. Cold machine wash, tumble dry low. We tested it past 200 cycles and the pile still passes the cheek test. Don't bleach it. Don't iron it."
+        }},
+        "q4": { "type": "qa", "settings": {
+          "question": "Is the 50% off real?",
+          "answer": "It's a launch price. $59 today, $118 from next month onwards. We're not running this discount forever."
+        }},
+        "q5": { "type": "qa", "settings": {
+          "question": "Returns?",
+          "answer": "30-day cozy guarantee. Wear it, wash it, decide. Email hi@coze.com and we'll send a prepaid label. Refund hits your card in 3-5 days."
+        }}
+      },
+      "block_order": ["q1","q2","q3","q4","q5"],
+      "settings": {
+        "eyebrow": "The last objections",
+        "heading": "Questions before you cozy up.",
+        "subheading": "Real answers from the people who actually wear this thing every day."
+      }
+    },
     "cta": {
       "type": "coze-cta",
       "settings": {
@@ -95,11 +128,12 @@
         "heading": "Wear it tomorrow. Or scroll past and pretend you don't want one.",
         "subheading": "50% off today only. Free shipping over $50. 30-day cozy guarantee — if you don't fall asleep in it, send it back.",
         "cta_label": "Claim my COZE — 50% off",
+        "direct_checkout": true,
         "price_now": "$59",
         "price_was": "$118",
         "stock_left": "37"
       }
     }
   },
-  "order": ["urgency", "hook", "value-details", "proof", "cta"]
+  "order": ["urgency", "hook", "value-details", "proof", "faq", "cta"]
 }

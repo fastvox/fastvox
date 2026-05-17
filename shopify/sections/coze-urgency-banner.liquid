@@ -1,11 +1,37 @@
 {%- comment -%}
-  COZE urgency banner — sits above nav, drives 50% off urgency for TikTok traffic.
+  COZE urgency banner — sits at the very top, drives 50% off urgency
+  for TikTok traffic. ALSO injects template-scoped CSS to hide the
+  theme's own header/footer so this page is a full-takeover landing.
 {%- endcomment -%}
+
+{%- comment -%} Hide theme chrome on this template only {%- endcomment -%}
+<style>
+  /* Hide Horizon (and most Shopify 2.0 themes') header & footer sections
+     for a clean landing-page takeover. Scoped because this section only
+     renders on the COZE landing template. */
+  body > .shopify-section-group-header-group,
+  body > .shopify-section-group-footer-group,
+  .shopify-section-group-header-group,
+  .shopify-section-group-footer-group,
+  .shopify-section.shopify-section--header,
+  .shopify-section.shopify-section-header-group,
+  .shopify-section.shopify-section-footer-group,
+  .shopify-section--footer,
+  header[role="banner"],
+  footer[role="contentinfo"],
+  .header-wrapper, .site-header, .header,
+  .footer-wrapper, .site-footer, .footer {
+    display: none !important;
+  }
+  body { padding-top: 0 !important; margin-top: 0 !important; }
+  html { scroll-padding-top: 0 !important; }
+</style>
+
 <div class="coze">
   <div class="coze-urgency" role="status" aria-live="polite">
     <strong>{{ section.settings.label }}</strong>
     <span class="coze-divider"></span>
-    <span class="coze-mute" style="color:#1a1410;opacity:.7">{{ section.settings.sublabel }}</span>
+    <span style="color:#1a1410;opacity:.7">{{ section.settings.sublabel }}</span>
     <span class="coze-divider"></span>
     <span class="coze-countdown" data-coze-countdown aria-label="Time left in offer"></span>
   </div>
