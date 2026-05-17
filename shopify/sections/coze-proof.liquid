@@ -1,0 +1,140 @@
+{%- comment -%}
+  COZE — Section 3: PROOF
+  Stats strip + 3 reviews + UGC grid. Trust before the close.
+{%- endcomment -%}
+
+<section class="coze coze-section coze-proof" id="proof">
+  <div class="coze-container">
+    <div class="coze-vp-head coze-reveal" style="margin-bottom:40px;">
+      <div>
+        <span class="coze-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="coze-h2" style="margin-top:16px;">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="coze-lede">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="coze-proof-stats coze-reveal">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="coze-stat" {{ block.shopify_attributes }}>
+            <div class="coze-stat-num">
+              {%- if block.settings.accent -%}<span class="coze-accent">{{ block.settings.value }}</span>
+              {%- else -%}{{ block.settings.value }}{%- endif -%}
+            </div>
+            <div class="coze-stat-label">{{ block.settings.label }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="coze-reviews">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <article class="coze-review coze-reveal" {{ block.shopify_attributes }}>
+            <div class="coze-review-stars">
+              {% render 'coze-stars', count: 5 %}
+            </div>
+            <p class="coze-review-body">{{ block.settings.body }}</p>
+            <div class="coze-review-meta">
+              <span class="coze-review-avatar" aria-hidden="true">{{ block.settings.name | slice: 0, 1 }}</span>
+              <div>
+                <div class="coze-review-name">{{ block.settings.name }}</div>
+                <div class="coze-review-verified">
+                  {% render 'coze-icon', name: 'verified' %} Verified buyer
+                </div>
+              </div>
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_ugc -%}
+      <div class="coze-ugc coze-reveal">
+        <div class="coze-ugc-label">
+          <span><strong style="color:var(--coze-text)">#cozeoutfit</strong> · 8,200+ TikToks and counting</span>
+          <a href="{{ section.settings.ugc_link }}" style="color:var(--coze-accent)">See the feed →</a>
+        </div>
+        <div class="coze-ugc-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'ugc' -%}
+              <div class="coze-ugc-tile" {{ block.shopify_attributes }}>
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 400 }}"
+                       alt="{{ block.settings.alt | default: 'Customer photo' | escape }}"
+                       loading="lazy">
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "COZE Proof",
+  "tag": "section",
+  "class": "coze-proof-section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow",   "label": "Eyebrow", "default": "Proof, not promises" },
+    { "type": "textarea", "id": "heading",   "label": "Heading", "default": "50,000 strangers ruined for normal clothes." },
+    { "type": "textarea", "id": "subheading","label": "Subheading", "default": "We could keep talking. We'd rather let the people who already bought it do the work." },
+    { "type": "checkbox", "id": "show_ugc",  "label": "Show TikTok UGC grid", "default": true },
+    { "type": "url",      "id": "ugc_link",  "label": "UGC feed link" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "50,000+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "hoodies shipped" },
+        { "type": "checkbox", "id": "accent", "label": "Accent colour", "default": false }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "body", "label": "Review body",
+          "default": "I've had this 4 months. I haven't worn anything else 4 months. My boyfriend bought one too. We're a problem." },
+        { "type": "text", "id": "name", "label": "Reviewer name", "default": "Maya R." }
+      ]
+    },
+    {
+      "type": "ugc",
+      "name": "UGC photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text",         "id": "alt",   "label": "Alt text" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{
+    "name": "COZE Proof",
+    "blocks": [
+      { "type": "stat", "settings": { "value": "50,000+", "label": "hoodies shipped" }},
+      { "type": "stat", "settings": { "value": "4.9★",    "label": "from 12,847 reviews", "accent": true }},
+      { "type": "stat", "settings": { "value": "84M+",    "label": "TikTok views" }},
+      { "type": "stat", "settings": { "value": "97%",     "label": "buy again rate", "accent": true }},
+
+      { "type": "review", "settings": {
+          "body": "I bought one. My boyfriend stole it. I bought another. He stole that too. I now own four COZEs and one boyfriend.",
+          "name": "Maya R."
+      }},
+      { "type": "review", "settings": {
+          "body": "It's been 3 months. I've worn it on a plane, to the office (don't tell my boss), at my dad's funeral, and to bed. It's still soft. Cannot recommend enough.",
+          "name": "James K."
+      }},
+      { "type": "review", "settings": {
+          "body": "Bought this expecting a glorified blanket. Got something that genuinely fixed my Sundays. The fit is criminal. Buy two.",
+          "name": "Priya S."
+      }}
+    ]
+  }]
+}
+{% endschema %}

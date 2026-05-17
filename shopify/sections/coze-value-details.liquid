@@ -1,0 +1,103 @@
+{%- comment -%}
+  COZE — Section 2: VALUE PROPOSITION, DETAILED
+  Three concrete reasons that back up the hook from section 1.
+{%- endcomment -%}
+
+<section class="coze coze-section" id="features">
+  <div class="coze-container">
+    <div class="coze-vp-head coze-reveal">
+      <div>
+        <span class="coze-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="coze-h2" style="margin-top:16px;">{{ section.settings.heading }}</h2>
+      </div>
+      <p class="coze-lede">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="coze-cards">
+      {%- for block in section.blocks -%}
+        <article class="coze-card coze-reveal" {{ block.shopify_attributes }}>
+          <div class="coze-card-icon" aria-hidden="true">
+            {% render 'coze-icon', name: block.settings.icon %}
+          </div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.body }}</p>
+          {%- if block.settings.stat_value != blank -%}
+            <div class="coze-card-stat">
+              <strong>{{ block.settings.stat_value }}</strong>
+              <span>{{ block.settings.stat_label }}</span>
+            </div>
+          {%- endif -%}
+        </article>
+      {%- else -%}
+        {%- comment -%} Defaults shown in theme editor before blocks added {%- endcomment -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "COZE Value details",
+  "tag": "section",
+  "class": "coze-vp-section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow",   "label": "Eyebrow", "default": "Why people get a second one" },
+    { "type": "textarea", "id": "heading",   "label": "Heading",
+      "default": "Three reasons your old hoodie is about to feel like sandpaper." },
+    { "type": "textarea", "id": "subheading","label": "Subheading",
+      "default": "We obsessed over three things so you don't have to: how it feels, how it fits, and how long it lasts. Skip the fluff — here's what actually changed." }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature card",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon",
+          "default": "feather",
+          "options": [
+            { "value": "feather",   "label": "Feather (softness)" },
+            { "value": "ruler",     "label": "Ruler (fit)" },
+            { "value": "stitch",    "label": "Stitch (durability)" },
+            { "value": "shield",    "label": "Shield (guarantee)" },
+            { "value": "truck",     "label": "Truck (shipping)" },
+            { "value": "sparkle",   "label": "Sparkle" },
+            { "value": "lightning", "label": "Lightning" }
+          ]
+        },
+        { "type": "text",     "id": "title", "label": "Title",  "default": "Cloud-soft 550gsm fleece" },
+        { "type": "textarea", "id": "body",  "label": "Body",
+          "default": "Triple-brushed, sherpa-lined, dyed to look better after every wash. The kind of soft your nan's couch wishes it had." },
+        { "type": "text",     "id": "stat_value", "label": "Stat value",  "default": "550gsm" },
+        { "type": "text",     "id": "stat_label", "label": "Stat label", "default": "double a normal hoodie" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{
+    "name": "COZE Value details",
+    "blocks": [
+      { "type": "feature", "settings": {
+          "icon": "feather",
+          "title": "Cloud-soft 550gsm fleece",
+          "body": "Triple-brushed, sherpa-lined, dyed to look better after every wash. The kind of soft your nan's couch wishes it had.",
+          "stat_value": "550gsm",
+          "stat_label": "double a normal hoodie"
+      }},
+      { "type": "feature", "settings": {
+          "icon": "ruler",
+          "title": "One oversized fit. Fits everyone.",
+          "body": "Drowns you in the good way — patterned to drape on 5'0\" and 6'5\" alike. Sleeves so long you fold them. On purpose.",
+          "stat_value": "5'0\" – 6'5\"",
+          "stat_label": "one size, no math"
+      }},
+      { "type": "feature", "settings": {
+          "icon": "stitch",
+          "title": "Stitched to outlive your couch",
+          "body": "Triple-stitched seams. Anti-pill finish. 200 washes deep and still passes the cheek test. We tested it. Your dryer can't kill it.",
+          "stat_value": "200+",
+          "stat_label": "wash-tested cycles"
+      }}
+    ]
+  }]
+}
+{% endschema %}

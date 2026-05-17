@@ -1,0 +1,25 @@
+{%- comment -%}
+  COZE urgency banner — sits above nav, drives 50% off urgency for TikTok traffic.
+{%- endcomment -%}
+<div class="coze">
+  <div class="coze-urgency" role="status" aria-live="polite">
+    <strong>{{ section.settings.label }}</strong>
+    <span class="coze-divider"></span>
+    <span class="coze-mute" style="color:#1a1410;opacity:.7">{{ section.settings.sublabel }}</span>
+    <span class="coze-divider"></span>
+    <span class="coze-countdown" data-coze-countdown aria-label="Time left in offer"></span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "COZE Urgency banner",
+  "tag": "section",
+  "class": "coze-urgency-section",
+  "settings": [
+    { "type": "text", "id": "label",    "label": "Headline",  "default": "50% OFF TODAY ONLY" },
+    { "type": "text", "id": "sublabel", "label": "Sublabel",  "default": "Free shipping over $50" }
+  ],
+  "presets": [{ "name": "COZE Urgency banner" }]
+}
+{% endschema %}

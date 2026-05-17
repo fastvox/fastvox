@@ -1,0 +1,10 @@
+{%- comment -%}
+  COZE stars snippet — renders N filled stars.
+  Usage: {% render 'coze-stars', count: 5 %}
+{%- endcomment -%}
+{%- assign n = count | default: 5 -%}
+<span class="coze-stars" aria-label="{{ n }} star rating">
+  {%- for i in (1..n) -%}
+    {% render 'coze-icon', name: 'star' %}
+  {%- endfor -%}
+</span>

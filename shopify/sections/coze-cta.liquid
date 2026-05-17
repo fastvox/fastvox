@@ -1,0 +1,101 @@
+{%- comment -%}
+  COZE — Section 4: FINAL CTA
+  Bordered card with spinning glow, price anchor, bullet trust, low-stock urgency.
+{%- endcomment -%}
+
+{%- assign p = section.settings.product.value | default: all_products[section.settings.product] -%}
+{%- assign price_now = section.settings.price_now | default: '$59' -%}
+{%- assign price_was = section.settings.price_was | default: '$118' -%}
+{%- if p -%}
+  {%- assign price_now = p.price            | money -%}
+  {%- assign price_was = p.compare_at_price | default: p.price | money -%}
+{%- endif -%}
+{%- assign buy_url = section.settings.buy_url | default: '#buy' -%}
+{%- if p -%}
+  {%- assign buy_url = p.url -%}
+{%- endif -%}
+
+<section class="coze coze-section coze-cta" id="buy">
+  <div class="coze-container">
+    <div class="coze-cta-card coze-reveal">
+      <div class="coze-cta-inner">
+        <span class="coze-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="coze-h2">{{ section.settings.heading }}</h2>
+        <p class="coze-cta-sub">{{ section.settings.subheading }}</p>
+
+        <div class="coze-cta-price">
+          <span class="now">{{ price_now }}</span>
+          <span class="was">{{ price_was }}</span>
+          <span class="save">Save 50%</span>
+        </div>
+
+        <a href="{{ buy_url }}" class="coze-btn coze-btn--lg coze-btn--beam">
+          {{ section.settings.cta_label }}
+          {% render 'coze-icon', name: 'arrow-right' %}
+        </a>
+
+        <ul class="coze-cta-bullets">
+          <li>{% render 'coze-icon', name: 'truck' %}  Free shipping over $50</li>
+          <li>{% render 'coze-icon', name: 'shield' %} 30-day cozy guarantee</li>
+          <li>{% render 'coze-icon', name: 'lightning' %} Ships in 24h</li>
+        </ul>
+
+        <p class="coze-cta-stock">
+          <strong>Only {{ section.settings.stock_left }} left</strong> at this price · offer ends
+          <span class="coze-countdown" data-coze-countdown></span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="coze-container">
+    <footer class="coze-footer">
+      <div class="coze-footer-inner">
+        <div class="coze-logo">COZE<span class="coze-logo-dot"></span></div>
+        <ul class="coze-footer-links">
+          <li><a href="/policies/shipping-policy">Shipping</a></li>
+          <li><a href="/policies/refund-policy">Returns</a></li>
+          <li><a href="/policies/privacy-policy">Privacy</a></li>
+          <li><a href="/pages/contact">Contact</a></li>
+        </ul>
+        <div>© {{ 'now' | date: '%Y' }} COZE. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+</section>
+
+{%- comment -%} Sticky mobile buy bar — appears once hero CTA scrolls off-screen {%- endcomment -%}
+<div class="coze">
+  <div class="coze-sticky-buy" data-coze-sticky role="region" aria-label="Buy bar">
+    <div class="coze-sticky-buy-info">
+      <strong>COZE Blanket Hoodie · {{ price_now }}</strong>
+      <small><s>{{ price_was }}</s> · 50% off ends today</small>
+    </div>
+    <a href="{{ buy_url }}" class="coze-btn">
+      Buy now
+      {% render 'coze-icon', name: 'arrow-right' %}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "COZE CTA",
+  "tag": "section",
+  "class": "coze-cta-section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow",   "label": "Eyebrow",   "default": "Last call" },
+    { "type": "textarea", "id": "heading",   "label": "Heading",
+      "default": "Wear it tomorrow. Or scroll past and pretend you don't want one." },
+    { "type": "textarea", "id": "subheading","label": "Subheading",
+      "default": "50% off today only. Free shipping over $50. 30-day cozy guarantee — if you don't fall asleep in it, send it back." },
+    { "type": "text",     "id": "cta_label", "label": "CTA label", "default": "Claim my COZE — 50% off" },
+    { "type": "url",      "id": "buy_url",   "label": "Buy URL" },
+    { "type": "product",  "id": "product",   "label": "Featured product (auto price)" },
+    { "type": "text",     "id": "price_now", "label": "Price now", "default": "$59" },
+    { "type": "text",     "id": "price_was", "label": "Price was", "default": "$118" },
+    { "type": "text",     "id": "stock_left","label": "Stock-left number", "default": "37" }
+  ],
+  "presets": [{ "name": "COZE CTA" }]
+}
+{% endschema %}

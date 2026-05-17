@@ -1,0 +1,165 @@
+{%- comment -%}
+  COZE — Section 1: HOOK + VALUE PROPOSITION (hero)
+  The first 2 seconds for TikTok traffic. Punchy hook on top,
+  value proposition immediately below, primary CTA, trust meta.
+{%- endcomment -%}
+
+{{ 'coze.css' | asset_url | stylesheet_tag }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+{%- assign p = section.settings.product.value | default: all_products[section.settings.product] -%}
+{%- assign price_now  = section.settings.price_now  | default: '$59' -%}
+{%- assign price_was  = section.settings.price_was  | default: '$118' -%}
+{%- if p -%}
+  {%- assign price_now = p.price       | money -%}
+  {%- assign price_was = p.compare_at_price | default: p.price | money -%}
+{%- endif -%}
+{%- assign buy_url = section.settings.buy_url | default: '#buy' -%}
+{%- if p -%}
+  {%- assign buy_url = p.url -%}
+{%- endif -%}
+
+<section class="coze coze-hero" id="coze-hook">
+  <div class="coze-container">
+    <nav class="coze-nav" aria-label="Primary">
+      <div class="coze-nav-inner">
+        <a href="/" class="coze-logo">COZE<span class="coze-logo-dot"></span></a>
+        <ul class="coze-nav-links">
+          <li><a href="#features">The hoodie</a></li>
+          <li><a href="#proof">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a href="{{ buy_url }}" class="coze-btn coze-nav-cta" data-coze-hero-cta>
+          Buy — {{ price_now }}
+          {% render 'coze-icon', name: 'arrow-right' %}
+        </a>
+      </div>
+    </nav>
+
+    <div class="coze-hero-grid">
+      <div class="coze-hero-copy coze-reveal">
+        <span class="coze-eyebrow">{{ section.settings.eyebrow }}</span>
+
+        <h1 class="coze-h1 coze-hero-hook">
+          {{ section.settings.hook }}
+        </h1>
+
+        <p class="coze-hero-promise">
+          {{ section.settings.promise }}
+        </p>
+
+        <div class="coze-hero-ctas">
+          <a href="{{ buy_url }}" class="coze-btn coze-btn--lg coze-btn--beam" data-coze-hero-cta>
+            {{ section.settings.cta_label }}
+            {% render 'coze-icon', name: 'arrow-right' %}
+          </a>
+          <a href="#proof" class="coze-btn coze-btn--ghost coze-btn--lg">
+            {{ section.settings.cta_secondary }}
+          </a>
+        </div>
+
+        <div class="coze-hero-meta">
+          <span class="coze-rating">
+            {% render 'coze-stars', count: 5 %}
+            <strong style="color:var(--coze-text)">4.9</strong>
+            <span>· {{ section.settings.review_count }} reviews</span>
+          </span>
+          <span class="coze-hero-meta-item">
+            {% render 'coze-icon', name: 'truck' %}
+            Free shipping over $50
+          </span>
+          <span class="coze-hero-meta-item">
+            {% render 'coze-icon', name: 'shield' %}
+            30-day cozy guarantee
+          </span>
+        </div>
+      </div>
+
+      <div class="coze-hero-media coze-reveal" aria-hidden="false">
+        {%- if section.settings.hero_image != blank -%}
+          <img
+            src="{{ section.settings.hero_image | image_url: width: 1200 }}"
+            srcset="
+              {{ section.settings.hero_image | image_url: width: 600 }}  600w,
+              {{ section.settings.hero_image | image_url: width: 1200 }} 1200w,
+              {{ section.settings.hero_image | image_url: width: 1800 }} 1800w"
+            sizes="(max-width: 900px) 100vw, 50vw"
+            alt="COZE oversized blanket hoodie"
+            width="{{ section.settings.hero_image.width }}"
+            height="{{ section.settings.hero_image.height }}"
+            loading="eager"
+            fetchpriority="high">
+        {%- elsif p.featured_image != blank -%}
+          <img src="{{ p.featured_image | image_url: width: 1200 }}" alt="{{ p.title | escape }}" loading="eager">
+        {%- else -%}
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a251e,#1b1814);display:flex;align-items:center;justify-content:center;color:var(--coze-text-mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase;">Upload hero image →</div>
+        {%- endif -%}
+
+        <div class="coze-hero-media-badge">
+          <span class="coze-pulse"></span>
+          {{ section.settings.live_label }}
+        </div>
+
+        <div class="coze-hero-media-price">
+          <div class="coze-price-row">
+            <span class="coze-price-now">{{ price_now }}</span>
+            <span class="coze-price-was">{{ price_was }}</span>
+          </div>
+          <span class="coze-price-tag">50% OFF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="coze-press coze-reveal">
+      <div class="coze-press-label">{{ section.settings.press_label }}</div>
+      <div class="coze-press-row">
+        <span>VOGUE</span>
+        <span>HYPEBEAST</span>
+        <span>GQ</span>
+        <span>REFINERY29</span>
+        <span>HIGHSNOBIETY</span>
+        <span>BUZZFEED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'coze.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "COZE Hook (Hero)",
+  "tag": "section",
+  "class": "coze-hook-section",
+  "settings": [
+    { "type": "header", "content": "Hook & Promise" },
+    { "type": "text",     "id": "eyebrow", "label": "Eyebrow",
+      "default": "New — limited 50% launch drop" },
+    { "type": "textarea", "id": "hook",    "label": "Hook headline",
+      "default": "Wear your <em>couch.</em>" },
+    { "type": "textarea", "id": "promise", "label": "Promise / value proposition",
+      "default": "COZE is the <b>oversized blanket hoodie</b> that 50,000 strangers swear has ruined them for normal clothes. 550gsm cloud-soft fleece. Fits everyone. Built for the couch, dragged to the airport, never washed wrong." },
+
+    { "type": "header", "content": "Calls to action" },
+    { "type": "text",   "id": "cta_label",     "label": "Primary CTA", "default": "Get yours — 50% off today" },
+    { "type": "text",   "id": "cta_secondary", "label": "Secondary CTA","default": "See the reviews" },
+    { "type": "url",    "id": "buy_url",       "label": "Buy URL (overridden by product)" },
+    { "type": "product","id": "product",       "label": "Featured product (auto-pulls price)" },
+
+    { "type": "header", "content": "Hero media" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "live_label", "label": "Live badge label", "default": "12 people viewing right now" },
+
+    { "type": "header", "content": "Price overrides (used if no product linked)" },
+    { "type": "text", "id": "price_now", "label": "Price now", "default": "$59" },
+    { "type": "text", "id": "price_was", "label": "Price was", "default": "$118" },
+
+    { "type": "header", "content": "Trust" },
+    { "type": "text", "id": "review_count", "label": "Review count", "default": "12,847" },
+    { "type": "text", "id": "press_label",  "label": "Press strip label", "default": "As seen on TikTok · 84M+ views" }
+  ],
+  "presets": [{ "name": "COZE Hook (Hero)" }]
+}
+{% endschema %}

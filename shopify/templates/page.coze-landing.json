@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "urgency": {
+      "type": "coze-urgency-banner",
+      "settings": {
+        "label": "50% OFF TODAY ONLY",
+        "sublabel": "Free shipping over $50 · 30-day cozy guarantee"
+      }
+    },
+    "hook": {
+      "type": "coze-hook",
+      "settings": {
+        "eyebrow": "New — limited 50% launch drop",
+        "hook": "Wear your <em>couch.</em>",
+        "promise": "COZE is the <b>oversized blanket hoodie</b> that 50,000 strangers swear has ruined them for normal clothes. 550gsm cloud-soft fleece. Fits everyone. Built for the couch, dragged to the airport.",
+        "cta_label": "Get yours — 50% off today",
+        "cta_secondary": "See the reviews",
+        "live_label": "12 people viewing right now",
+        "price_now": "$59",
+        "price_was": "$118",
+        "review_count": "12,847",
+        "press_label": "As seen on TikTok · 84M+ views"
+      }
+    },
+    "value-details": {
+      "type": "coze-value-details",
+      "blocks": {
+        "soft": { "type": "feature", "settings": {
+          "icon": "feather",
+          "title": "Cloud-soft 550gsm fleece",
+          "body": "Triple-brushed, sherpa-lined, dyed to look better after every wash. The kind of soft your nan's couch wishes it had.",
+          "stat_value": "550gsm",
+          "stat_label": "double a normal hoodie"
+        }},
+        "fit": { "type": "feature", "settings": {
+          "icon": "ruler",
+          "title": "One oversized fit. Fits everyone.",
+          "body": "Drowns you in the good way — patterned to drape on 5'0\" and 6'5\" alike. Sleeves so long you fold them. On purpose.",
+          "stat_value": "5'0\" – 6'5\"",
+          "stat_label": "one size, no math"
+        }},
+        "durable": { "type": "feature", "settings": {
+          "icon": "stitch",
+          "title": "Stitched to outlive your couch",
+          "body": "Triple-stitched seams. Anti-pill finish. 200 washes deep and still passes the cheek test. We tested it. Your dryer can't kill it.",
+          "stat_value": "200+",
+          "stat_label": "wash-tested cycles"
+        }}
+      },
+      "block_order": ["soft", "fit", "durable"],
+      "settings": {
+        "eyebrow": "Why people get a second one",
+        "heading": "Three reasons your old hoodie is about to feel like sandpaper.",
+        "subheading": "We obsessed over three things so you don't have to: how it feels, how it fits, and how long it lasts. Skip the fluff — here's what actually changed."
+      }
+    },
+    "proof": {
+      "type": "coze-proof",
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "value": "50,000+", "label": "hoodies shipped" }},
+        "s2": { "type": "stat", "settings": { "value": "4.9★",    "label": "from 12,847 reviews", "accent": true }},
+        "s3": { "type": "stat", "settings": { "value": "84M+",    "label": "TikTok views" }},
+        "s4": { "type": "stat", "settings": { "value": "97%",     "label": "buy-again rate", "accent": true }},
+        "r1": { "type": "review", "settings": {
+          "body": "I bought one. My boyfriend stole it. I bought another. He stole that too. I now own four COZEs and one boyfriend.",
+          "name": "Maya R."
+        }},
+        "r2": { "type": "review", "settings": {
+          "body": "It's been 3 months. I've worn it on a plane, to the office (don't tell my boss), and to bed. Still soft. Cannot recommend enough.",
+          "name": "James K."
+        }},
+        "r3": { "type": "review", "settings": {
+          "body": "Bought this expecting a glorified blanket. Got something that genuinely fixed my Sundays. The fit is criminal. Buy two.",
+          "name": "Priya S."
+        }},
+        "u1": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }},
+        "u2": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }},
+        "u3": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }},
+        "u4": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }},
+        "u5": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }},
+        "u6": { "type": "ugc", "settings": { "alt": "Customer wearing COZE" }}
+      },
+      "block_order": ["s1","s2","s3","s4","r1","r2","r3","u1","u2","u3","u4","u5","u6"],
+      "settings": {
+        "eyebrow": "Proof, not promises",
+        "heading": "50,000 strangers ruined for normal clothes.",
+        "subheading": "We could keep talking. We'd rather let the people who already bought it do the work.",
+        "show_ugc": true
+      }
+    },
+    "cta": {
+      "type": "coze-cta",
+      "settings": {
+        "eyebrow": "Last call",
+        "heading": "Wear it tomorrow. Or scroll past and pretend you don't want one.",
+        "subheading": "50% off today only. Free shipping over $50. 30-day cozy guarantee — if you don't fall asleep in it, send it back.",
+        "cta_label": "Claim my COZE — 50% off",
+        "price_now": "$59",
+        "price_was": "$118",
+        "stock_left": "37"
+      }
+    }
+  },
+  "order": ["urgency", "hook", "value-details", "proof", "cta"]
+}

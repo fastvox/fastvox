@@ -1,0 +1,767 @@
+/* COZE — premium minimalist blanket-hoodie storefront
+   Conversion-tuned for TikTok mobile traffic.
+   Design tokens, sections, hover effects, cursor-proximity, motion. */
+
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --coze-bg:        #0E0C0A;
+  --coze-bg-soft:   #16130F;
+  --coze-surface:   #1B1814;
+  --coze-surface-2: #221E18;
+  --coze-border:    #2A251E;
+  --coze-border-hi: #3A3225;
+  --coze-text:      #F5EFE4;
+  --coze-text-dim:  #A39888;
+  --coze-text-mute: #6F665B;
+  --coze-accent:    #E8B98A;
+  --coze-accent-2:  #F0CFA8;
+  --coze-glow:      rgba(232, 185, 138, 0.35);
+  --coze-glow-soft: rgba(232, 185, 138, 0.12);
+  --coze-danger:    #E8946F;
+
+  --coze-radius-sm: 10px;
+  --coze-radius:    16px;
+  --coze-radius-lg: 24px;
+  --coze-radius-xl: 32px;
+
+  --coze-shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
+  --coze-shadow-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  --coze-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --coze-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --coze-container: 1200px;
+}
+
+/* ── Reset + base ────────────────────────────────────────────────────── */
+.coze, .coze * { box-sizing: border-box; }
+.coze {
+  background: var(--coze-bg);
+  color: var(--coze-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+.coze img { display: block; max-width: 100%; height: auto; }
+.coze button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.coze a { color: inherit; text-decoration: none; }
+.coze ul { list-style: none; padding: 0; margin: 0; }
+
+.coze-container {
+  width: 100%;
+  max-width: var(--coze-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 640px) {
+  .coze-container { padding: 0 20px; }
+}
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+.coze-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coze-text-dim);
+}
+.coze-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--coze-accent);
+  box-shadow: 0 0 12px var(--coze-glow);
+}
+
+.coze-h1 {
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0;
+}
+.coze-h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0;
+}
+.coze-h3 {
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin: 0;
+}
+.coze-lede {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--coze-text-dim);
+  max-width: 56ch;
+}
+.coze-mute { color: var(--coze-text-dim); }
+
+/* ── Urgency banner ──────────────────────────────────────────────────── */
+.coze-urgency {
+  background: linear-gradient(90deg, var(--coze-accent), var(--coze-accent-2));
+  color: #1a1410;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 10px 16px;
+  position: relative;
+  z-index: 50;
+}
+.coze-urgency strong { font-weight: 700; }
+.coze-urgency .coze-divider {
+  display: inline-block;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #1a1410;
+  margin: 0 12px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+.coze-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.coze-countdown span {
+  background: rgba(26, 20, 16, 0.18);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+.coze-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(14, 12, 10, 0.72);
+  border-bottom: 1px solid var(--coze-border);
+}
+.coze-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.coze-logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.coze-logo-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--coze-accent);
+  margin-left: 4px;
+  vertical-align: middle;
+  box-shadow: 0 0 10px var(--coze-glow);
+}
+.coze-nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--coze-text-dim);
+}
+.coze-nav-links a { transition: color 200ms var(--coze-ease); }
+.coze-nav-links a:hover { color: var(--coze-text); }
+.coze-nav-cta { font-size: 13px; font-weight: 600; }
+@media (max-width: 640px) {
+  .coze-nav-links { display: none; }
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.coze-btn {
+  --btn-bg: var(--coze-accent);
+  --btn-fg: #1a1410;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 280ms var(--coze-ease),
+    box-shadow 280ms var(--coze-ease),
+    background 280ms var(--coze-ease);
+  will-change: transform;
+}
+.coze-btn::before {
+  /* cursor-following glow */
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.55),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 280ms var(--coze-ease);
+  pointer-events: none;
+  z-index: -1;
+}
+.coze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px var(--coze-glow), 0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+.coze-btn:hover::before { opacity: 1; }
+.coze-btn:active { transform: translateY(0); }
+
+.coze-btn--lg { height: 64px; padding: 0 36px; font-size: 16px; }
+.coze-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--coze-text);
+  border: 1px solid var(--coze-border-hi);
+}
+.coze-btn--ghost:hover { background: var(--coze-surface); }
+
+/* Border-beam button (used for the primary CTA) */
+.coze-btn--beam {
+  background: var(--coze-bg);
+  color: var(--coze-text);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.coze-btn--beam::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    var(--coze-accent) 60deg,
+    var(--coze-accent-2) 90deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: coze-beam 4s linear infinite;
+  z-index: -1;
+}
+@keyframes coze-beam {
+  to { --beam-angle: 360deg; }
+}
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.coze-arrow {
+  width: 16px; height: 16px;
+  transition: transform 280ms var(--coze-ease);
+}
+.coze-btn:hover .coze-arrow { transform: translateX(4px); }
+
+/* ── Section ─────────────────────────────────────────────────────────── */
+.coze-section {
+  padding: clamp(80px, 10vw, 140px) 0;
+  position: relative;
+}
+.coze-section--tight { padding: clamp(56px, 7vw, 96px) 0; }
+
+/* ── 1) HOOK / HERO ──────────────────────────────────────────────────── */
+.coze-hero {
+  padding: clamp(48px, 8vw, 96px) 0 clamp(64px, 8vw, 120px);
+  position: relative;
+  overflow: hidden;
+}
+.coze-hero::before {
+  /* warm radial wash */
+  content: '';
+  position: absolute;
+  top: -20%; left: 50%;
+  transform: translateX(-50%);
+  width: 1200px; height: 1200px;
+  background: radial-gradient(circle, var(--coze-glow-soft), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+.coze-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .coze-hero-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.coze-hero-copy { display: flex; flex-direction: column; gap: 24px; }
+.coze-hero-hook {
+  margin-top: 8px;
+  /* hook headline */
+}
+.coze-hero-hook em {
+  font-style: italic;
+  color: var(--coze-accent);
+  font-weight: 500;
+}
+.coze-hero-promise {
+  /* value proposition just below hook */
+  font-size: clamp(17px, 1.7vw, 20px);
+  color: var(--coze-text-dim);
+  line-height: 1.5;
+  max-width: 52ch;
+}
+.coze-hero-promise b { color: var(--coze-text); font-weight: 600; }
+
+.coze-hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  margin-top: 8px;
+}
+.coze-hero-meta {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  font-size: 13px; color: var(--coze-text-dim);
+  margin-top: 12px;
+}
+.coze-hero-meta-item { display: inline-flex; align-items: center; gap: 8px; }
+.coze-hero-meta-item svg { width: 14px; height: 14px; color: var(--coze-accent); }
+
+.coze-rating { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--coze-text-dim); }
+.coze-stars { display: inline-flex; gap: 2px; color: var(--coze-accent); }
+.coze-stars svg { width: 14px; height: 14px; }
+
+/* hero media */
+.coze-hero-media {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--coze-radius-xl);
+  overflow: hidden;
+  background: var(--coze-surface);
+  border: 1px solid var(--coze-border);
+  box-shadow: var(--coze-shadow-2);
+  transform: translateY(0);
+  transition: transform 600ms var(--coze-ease);
+}
+.coze-hero-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.coze-hero-media-badge {
+  position: absolute;
+  top: 20px; left: 20px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(14, 12, 10, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--coze-border);
+  font-size: 12px;
+  font-weight: 500;
+}
+.coze-hero-media-badge .coze-pulse {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--coze-accent);
+  box-shadow: 0 0 0 0 var(--coze-glow);
+  animation: coze-pulse 1.8s var(--coze-ease) infinite;
+}
+@keyframes coze-pulse {
+  0% { box-shadow: 0 0 0 0 var(--coze-glow); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.coze-hero-media-price {
+  position: absolute;
+  bottom: 20px; left: 20px; right: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: var(--coze-radius);
+  background: rgba(14, 12, 10, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--coze-border);
+}
+.coze-price-row { display: flex; align-items: baseline; gap: 10px; }
+.coze-price-now { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.coze-price-was { font-size: 14px; color: var(--coze-text-mute); text-decoration: line-through; }
+.coze-price-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--coze-accent);
+  padding: 4px 8px; border-radius: 6px;
+  background: rgba(232, 185, 138, 0.12);
+  border: 1px solid rgba(232, 185, 138, 0.25);
+}
+
+/* logo-bar / press strip */
+.coze-press {
+  margin-top: clamp(56px, 8vw, 96px);
+  padding-top: 32px;
+  border-top: 1px solid var(--coze-border);
+}
+.coze-press-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--coze-text-mute);
+  text-align: center;
+  margin-bottom: 24px;
+}
+.coze-press-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; flex-wrap: wrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--coze-text-mute);
+}
+.coze-press-row span { opacity: 0.7; transition: opacity 300ms var(--coze-ease), color 300ms var(--coze-ease); }
+.coze-press-row span:hover { opacity: 1; color: var(--coze-text-dim); }
+
+/* ── 2) VALUE-PROP DETAILS ───────────────────────────────────────────── */
+.coze-vp-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 64px;
+  align-items: end;
+}
+@media (max-width: 900px) {
+  .coze-vp-head { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.coze-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 900px) { .coze-cards { grid-template-columns: 1fr; } }
+
+.coze-card {
+  position: relative;
+  padding: 32px;
+  border-radius: var(--coze-radius-lg);
+  background: linear-gradient(180deg, var(--coze-surface), var(--coze-bg-soft));
+  border: 1px solid var(--coze-border);
+  overflow: hidden;
+  transition:
+    transform 420ms var(--coze-ease),
+    border-color 420ms var(--coze-ease),
+    box-shadow 420ms var(--coze-ease);
+  will-change: transform;
+  /* data-attrs --tx / --ty applied by JS for cursor proximity */
+  transform: translate3d(0, var(--ty, 0px), 0);
+}
+.coze-card::before {
+  /* cursor-proximity sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    400px circle at var(--mx, -100%) var(--my, -100%),
+    var(--coze-glow-soft),
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 400ms var(--coze-ease);
+  pointer-events: none;
+}
+.coze-card:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: var(--coze-border-hi);
+  box-shadow: var(--coze-shadow-2);
+}
+.coze-card:hover::before { opacity: 1; }
+
+.coze-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--coze-surface-2);
+  border: 1px solid var(--coze-border);
+  margin-bottom: 24px;
+  color: var(--coze-accent);
+  transition:
+    background 320ms var(--coze-ease),
+    color 320ms var(--coze-ease),
+    transform 320ms var(--coze-ease);
+}
+.coze-card-icon svg { width: 22px; height: 22px; transition: transform 420ms var(--coze-ease); }
+.coze-card:hover .coze-card-icon {
+  background: rgba(232, 185, 138, 0.14);
+  color: var(--coze-accent-2);
+}
+.coze-card:hover .coze-card-icon svg { transform: rotate(-8deg) scale(1.08); }
+
+.coze-card h3 {
+  font-size: 22px; line-height: 1.2; letter-spacing: -0.01em;
+  font-weight: 600; margin: 0 0 10px;
+}
+.coze-card p { color: var(--coze-text-dim); font-size: 15px; line-height: 1.55; margin: 0; }
+
+.coze-card-stat {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--coze-border);
+  display: flex; align-items: baseline; gap: 8px;
+}
+.coze-card-stat strong { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.coze-card-stat span { font-size: 13px; color: var(--coze-text-dim); }
+
+/* ── 3) PROOF ────────────────────────────────────────────────────────── */
+.coze-proof {
+  background: linear-gradient(180deg, var(--coze-bg) 0%, var(--coze-bg-soft) 50%, var(--coze-bg) 100%);
+}
+.coze-proof-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--coze-border);
+  border: 1px solid var(--coze-border);
+  border-radius: var(--coze-radius-lg);
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+@media (max-width: 700px) { .coze-proof-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.coze-stat {
+  background: var(--coze-bg-soft);
+  padding: 32px 24px;
+  text-align: center;
+  transition: background 320ms var(--coze-ease);
+}
+.coze-stat:hover { background: var(--coze-surface); }
+.coze-stat-num { font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; letter-spacing: -0.02em; }
+.coze-stat-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coze-text-dim); margin-top: 6px; }
+.coze-stat-num .coze-accent { color: var(--coze-accent); }
+
+.coze-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) { .coze-reviews { grid-template-columns: 1fr; } }
+
+.coze-review {
+  padding: 28px;
+  border-radius: var(--coze-radius-lg);
+  background: var(--coze-bg-soft);
+  border: 1px solid var(--coze-border);
+  position: relative;
+  transition:
+    transform 360ms var(--coze-ease),
+    border-color 360ms var(--coze-ease);
+}
+.coze-review:hover {
+  transform: translateY(-4px);
+  border-color: var(--coze-border-hi);
+}
+.coze-review-stars { color: var(--coze-accent); display: inline-flex; gap: 2px; margin-bottom: 14px; }
+.coze-review-stars svg { width: 14px; height: 14px; }
+.coze-review-body { font-size: 15px; line-height: 1.55; color: var(--coze-text); }
+.coze-review-body::before { content: '"'; color: var(--coze-accent); margin-right: 2px; }
+.coze-review-body::after  { content: '"'; color: var(--coze-accent); margin-left: 2px; }
+.coze-review-meta {
+  display: flex; align-items: center; gap: 12px; margin-top: 20px;
+  padding-top: 16px; border-top: 1px solid var(--coze-border);
+}
+.coze-review-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coze-accent), #b07a52);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; color: #1a1410;
+}
+.coze-review-name { font-size: 14px; font-weight: 600; }
+.coze-review-verified { font-size: 12px; color: var(--coze-text-dim); display: inline-flex; gap: 6px; align-items: center; }
+.coze-review-verified svg { width: 12px; height: 12px; color: var(--coze-accent); }
+
+/* UGC strip */
+.coze-ugc {
+  margin-top: 64px;
+}
+.coze-ugc-label {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 13px; color: var(--coze-text-dim);
+}
+.coze-ugc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+@media (max-width: 700px) { .coze-ugc-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.coze-ugc-tile {
+  aspect-ratio: 1;
+  border-radius: var(--coze-radius);
+  background: var(--coze-surface);
+  border: 1px solid var(--coze-border);
+  overflow: hidden;
+  position: relative;
+  transition: transform 320ms var(--coze-ease), border-color 320ms var(--coze-ease);
+}
+.coze-ugc-tile:hover { transform: translateY(-3px); border-color: var(--coze-border-hi); }
+.coze-ugc-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--coze-ease); }
+.coze-ugc-tile:hover img { transform: scale(1.05); }
+.coze-ugc-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.4));
+  opacity: 0; transition: opacity 320ms var(--coze-ease);
+}
+.coze-ugc-tile:hover::after { opacity: 1; }
+
+/* ── 4) CTA ──────────────────────────────────────────────────────────── */
+.coze-cta {
+  position: relative;
+  overflow: hidden;
+}
+.coze-cta-card {
+  position: relative;
+  padding: clamp(48px, 7vw, 96px) clamp(24px, 5vw, 80px);
+  border-radius: var(--coze-radius-xl);
+  background: radial-gradient(ellipse at top, rgba(232, 185, 138, 0.18), transparent 60%), var(--coze-bg-soft);
+  border: 1px solid var(--coze-border-hi);
+  text-align: center;
+  overflow: hidden;
+}
+.coze-cta-card::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from var(--cta-angle, 0deg),
+    transparent 0deg,
+    var(--coze-glow-soft) 60deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation: coze-cta-spin 14s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+@keyframes coze-cta-spin {
+  to { --cta-angle: 360deg; }
+}
+@property --cta-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.coze-cta-inner {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.coze-cta-inner .coze-h2 { max-width: 18ch; }
+.coze-cta-sub { font-size: 17px; color: var(--coze-text-dim); max-width: 50ch; }
+.coze-cta-price {
+  display: inline-flex; align-items: baseline; gap: 14px;
+  margin-top: 8px;
+}
+.coze-cta-price .now { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; }
+.coze-cta-price .was { font-size: 20px; color: var(--coze-text-mute); text-decoration: line-through; }
+.coze-cta-price .save { font-size: 13px; font-weight: 700; color: var(--coze-accent); letter-spacing: 0.08em; text-transform: uppercase; }
+.coze-cta-bullets {
+  display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+  margin-top: 12px;
+  font-size: 13px; color: var(--coze-text-dim);
+}
+.coze-cta-bullets li { display: inline-flex; align-items: center; gap: 8px; }
+.coze-cta-bullets svg { width: 14px; height: 14px; color: var(--coze-accent); }
+.coze-cta-stock {
+  font-size: 12px; color: var(--coze-text-mute);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.coze-cta-stock strong { color: var(--coze-danger); font-weight: 600; }
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.coze-footer {
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--coze-border);
+  font-size: 13px;
+  color: var(--coze-text-mute);
+}
+.coze-footer-inner {
+  display: flex; flex-wrap: wrap; gap: 24px;
+  align-items: center; justify-content: space-between;
+}
+.coze-footer-links { display: flex; gap: 24px; }
+.coze-footer-links a:hover { color: var(--coze-text-dim); }
+
+/* ── Sticky mobile buy bar (TikTok conversion booster) ───────────────── */
+.coze-sticky-buy {
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  display: none;
+  padding: 12px 14px;
+  background: rgba(22, 19, 15, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--coze-border-hi);
+  border-radius: 999px;
+  z-index: 60;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  transform: translateY(120%);
+  transition: transform 420ms var(--coze-ease);
+}
+.coze-sticky-buy.is-visible { transform: translateY(0); }
+.coze-sticky-buy-info { display: flex; flex-direction: column; line-height: 1.15; }
+.coze-sticky-buy-info strong { font-size: 14px; }
+.coze-sticky-buy-info small { font-size: 12px; color: var(--coze-text-dim); }
+.coze-sticky-buy .coze-btn { height: 44px; padding: 0 18px; font-size: 14px; }
+@media (max-width: 760px) {
+  .coze-sticky-buy { display: flex; }
+}
+
+/* ── Reveal animations on scroll ─────────────────────────────────────── */
+.coze-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--coze-ease-out),
+    transform 700ms var(--coze-ease-out);
+}
+.coze-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── A11y ────────────────────────────────────────────────────────────── */
+.coze-btn:focus-visible,
+.coze-nav-links a:focus-visible {
+  outline: 2px solid var(--coze-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coze *, .coze *::before, .coze *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
